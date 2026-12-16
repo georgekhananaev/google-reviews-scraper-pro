@@ -123,5 +123,9 @@ def open_login_window(chrome: str, path: Path) -> int:
         f"--user-data-dir={path}",
         "--no-first-run",
         "--no-default-browser-check",
+        # Match SeleniumBase UC's cookie encryption backend on Linux.
+        # A desktop keyring login cannot be read by UC's basic backend.
+        *(["--password-store=basic"] if sys.platform.startswith("linux") else []),
+        "--profile-directory=Default",
         LOGIN_URL,
     ])
