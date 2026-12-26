@@ -556,7 +556,8 @@ def _run_browser_login(config, args):
 
     signed_in = profile_signed_in(path)
     if signed_in:
-        print("Profile is signed in to Google. Scrapes using browser_profile_dir now run signed in.")
+        print("Found Google sign-in cookies in the profile, so scrapes using browser_profile_dir should run signed in.")
+        print("If a scrape still logs \"not signed in\", Chrome can't use them: run python start.py browser-login again.")
     elif signed_in is None:
         print("Can't read the profile while Chrome is using it. Quit that Chrome and run --check again.")
         sys.exit(1)
