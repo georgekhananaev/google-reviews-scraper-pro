@@ -1,4 +1,6 @@
-seleniumbase>=4.34.9
+# Below 4.60.4: from that release SeleniumBase starts Chrome with --use-mock-keychain,
+# which can't read a macOS sign-in made with `browser-login`.
+seleniumbase>=4.34.9,<4.60.4
 googletrans==4.0.2
 tqdm>=4.66.3
 pymongo==4.18.3

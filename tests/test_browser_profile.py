@@ -139,7 +139,7 @@ class TestBrowserLoginCommand:
 
     def test_sign_in_succeeds(self, run, tmp_path, capsys):
         run({"browser_profile_dir": str(tmp_path / "p")})
-        assert "is signed in" in capsys.readouterr().out
+        assert "Found Google sign-in cookies" in capsys.readouterr().out
 
     def test_window_closed_without_sign_in(self, run, tmp_path, capsys):
         with pytest.raises(SystemExit) as exit_info:
@@ -150,7 +150,7 @@ class TestBrowserLoginCommand:
     def test_check_does_not_open_chrome(self, run, tmp_path, capsys):
         write_cookie_store(tmp_path / "p", ["SID"])
         run({}, signs_in=False, check=True, profile_dir=str(tmp_path / "p"))
-        assert "is signed in" in capsys.readouterr().out
+        assert "Found Google sign-in cookies" in capsys.readouterr().out
 
     def test_check_while_store_unreadable(self, run, tmp_path, capsys):
         store = tmp_path / "p" / "Default" / "Network" / "Cookies"

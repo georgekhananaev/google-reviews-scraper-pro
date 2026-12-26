@@ -4,6 +4,13 @@ All notable changes to Google Reviews Scraper Pro.
 
 ## [Unreleased]
 
+### Changed
+- **`browser-login --check` says what it really checked** — it looks for Google's sign-in cookies in the profile and can't tell whether Chrome is able to use them, so it now reports that it found the cookies and what to do if a scrape still logs "not signed in".
+
+### Fixed
+- **Signed in with `browser-login`, but scrapes ran signed out on Linux** (#48, PR #49 by @hktang) — the login window could encrypt its cookies with the desktop keyring, while SeleniumBase starts Chrome with `--password-store=basic` and can't read those. The login window now uses the same password store and profile. If your scrapes were signed out, run `python start.py browser-login` once more. The basic store protects cookies less than a keyring, so keep the profile folder private.
+- **The same problem on macOS with new SeleniumBase versions** — from 4.60.4, SeleniumBase always starts Chrome with `--use-mock-keychain`, which can't read a sign-in saved with the real Keychain. SeleniumBase is now limited to versions below 4.60.4; if you have a newer one, run `pip install -r requirements.txt` again, and `browser-login` too if scrapes still run signed out.
+
 ## [1.4.0] - 2026-11-12
 
 ### Added
