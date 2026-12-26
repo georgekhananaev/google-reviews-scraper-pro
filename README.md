@@ -277,6 +277,8 @@ The session is stored as `limited`, API jobs carry a `warning`, and `/health/scr
 
 Sign-ins expire now and then, so let your monitoring catch it: `/health/scrape` reports `browser_profile` (`signed_in`, `signed_out`, `unknown` while Chrome holds the profile, or `not_configured`) and drops to `degraded` when it's `signed_out`; `python start.py health` prints the same and says `DEGRADED`. A capped run's `INCOMPLETE` warning also tells you whether the profile needs a fresh `browser-login`.
 
+**Linux profiles:** The login command uses `--password-store=basic` to match SeleniumBase UC. This provides less protection for stored credentials than a desktop keyring. Keep the profile private. If you signed in with an older version and the scraper is still signed out, close its Chrome window, run `python start.py browser-login` again, sign in, and close Chrome completely before scraping. The `--check` option checks for stored cookie names; it does not verify that Chrome can decrypt or use them.
+
 **Keep runs modest.** A signed-in scrape reads as that account. `scrape_mode: "update"` with `stop_threshold: 3` only fetches new reviews and stops once it reaches stored ones; add `max_reviews` (e.g. `200`) as a per-run cap.
 
 **Keep your account safe:**

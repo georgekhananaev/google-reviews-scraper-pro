@@ -34,6 +34,19 @@ def write_cookie_store(profile, names, relative="Default/Network/Cookies"):
     con.close()
 
 
+@pytest.mark.parametrize("platform", ["linux", "darwin", "win32"])
+def test_login_matches_uc_profile_and_linux_cookie_backend(monkeypatch, tmp_path, platform):
+    calls = []
+    monkeypatch.setattr(bp.sys, "platform", platform)
+    monkeypatch.setattr(bp.subprocess, "call", lambda args: calls.append(args) or 0)
+    assert bp.open_login_window("/chrome", tmp_path) == 0
+    args = calls[0]
+    assert f"--user-data-dir={tmp_path}" in args
+    assert "--profile-directory=Default" in args
+    assert ("--password-store=basic" in args) == (platform == "linux")
+    assert args[-1] == bp.LOGIN_URL
+
+
 class TestProfileFolder:
 
     def test_unset_means_off(self):
