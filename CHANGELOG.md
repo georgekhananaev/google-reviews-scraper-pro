@@ -4,6 +4,8 @@ All notable changes to Google Reviews Scraper Pro.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-27
+
 ### Changed
 - **`browser-login --check` says what it really checked** — it looks for Google's sign-in cookies in the profile and can't tell whether Chrome is able to use them, so it now reports that it found the cookies and what to do if a scrape still logs "not signed in".
 
